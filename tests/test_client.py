@@ -1,8 +1,10 @@
 """Exercise real HTTP serialization and failure behavior against a local server."""
 
 import asyncio
+import sys
 
 import pytest
+import pytest_socket
 from aiohttp import ClientSession, web
 
 from custom_components.llama_cpp_ai_tasks.client import (
@@ -11,6 +13,16 @@ from custom_components.llama_cpp_ai_tasks.client import (
     Client,
     normalize_url,
 )
+
+
+@pytest.fixture(autouse=True)
+def allow_local_http():
+    """Allow the loopback HTTP server under Home Assistant's socket guard."""
+    if sys.platform != "win32":
+        pytest_socket.enable_socket()
+    yield
+    if sys.platform != "win32":
+        pytest_socket.disable_socket(allow_unix_socket=True)
 
 
 @pytest.mark.parametrize(

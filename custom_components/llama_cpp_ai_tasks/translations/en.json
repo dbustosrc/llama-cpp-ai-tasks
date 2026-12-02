@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Connect to llama.cpp",
-        "description": "Use the existing server URL, for example http://llama-server.local:8080/v1. No model is downloaded or started.",
+        "description": "Enter the URL of your existing llama.cpp server. No model is downloaded or started.",
         "data": {"base_url": "Server URL", "api_key": "API key (optional)"}
       },
       "model": {

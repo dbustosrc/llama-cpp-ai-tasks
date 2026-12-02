@@ -29,6 +29,12 @@ DATA = {
 }
 
 
+@pytest.fixture(autouse=True)
+async def initialize_homeassistant(hass):
+    """Initialize registries before conversation dependency startup callbacks."""
+    assert await async_setup_component(hass, "homeassistant", {})
+
+
 @pytest.fixture
 def mock_models():
     with patch(

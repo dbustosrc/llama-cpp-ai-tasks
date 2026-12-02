@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Conectar con llama.cpp",
-        "description": "Utiliza la URL del servidor existente, por ejemplo http://llama-server.local:8080/v1. No se descarga ni se inicia ningún modelo.",
+        "description": "Introduce la URL de tu servidor llama.cpp existente. No se descarga ni se inicia ningún modelo.",
         "data": {"base_url": "URL del servidor", "api_key": "Clave API (opcional)"}
       },
       "model": {
