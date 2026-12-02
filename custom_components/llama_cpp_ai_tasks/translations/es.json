@@ -1,0 +1,44 @@
+{
+  "title": "llama.cpp AI Tasks",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar con llama.cpp",
+        "description": "Utiliza la URL del servidor existente, por ejemplo http://llama-server.local:8080/v1. No se descarga ni se inicia ningún modelo.",
+        "data": {"base_url": "URL del servidor", "api_key": "Clave API (opcional)"}
+      },
+      "model": {
+        "title": "Elegir un modelo",
+        "description": "Este modelo estará disponible tanto para generación de datos como para decisiones. Añade nuevamente la integración para exponer otro modelo.",
+        "data": {"model": "Modelo"}
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudieron descubrir modelos. Revisa la URL, la conectividad y la respuesta del servidor.",
+      "invalid_auth": "El servidor rechazó la clave API.",
+      "invalid_url": "Introduce una URL HTTP(S) sin credenciales, parámetros de consulta ni fragmentos.",
+      "model_unavailable": "El servidor no expone actualmente este modelo."
+    },
+    "abort": {"already_configured": "Este servidor y modelo ya están configurados."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Modelo y límites de las solicitudes",
+        "description": "La lista de modelos se actualiza desde el servidor. Las imágenes necesitan un modelo visual y su proyector cargado; actívalas manualmente en servidores antiguos sin metadatos de modalidades. Las decisiones utilizan probabilidades estimadas por generación, no un cabezal de decisiones nativo calibrado.",
+        "data": {
+          "base_url": "URL del servidor", "api_key": "Clave API (opcional)", "model": "Modelo",
+          "max_tokens": "Máximo de tokens de salida", "timeout": "Tiempo límite por solicitud (segundos)",
+          "temperature": "Temperatura", "enable_thinking": "Activar razonamiento (solo plantillas compatibles)",
+          "supports_images": "Permitir imágenes adjuntas"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No se pudieron descubrir modelos. Revisa la URL, la conectividad y la respuesta del servidor.",
+      "invalid_auth": "El servidor rechazó la clave API.",
+      "invalid_url": "Introduce una URL HTTP(S) sin credenciales, parámetros de consulta ni fragmentos.",
+      "model_unavailable": "El servidor no expone actualmente este modelo. Selecciona uno disponible."
+    }
+  }
+}

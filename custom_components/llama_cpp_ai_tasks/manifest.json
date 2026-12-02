@@ -1,0 +1,13 @@
+{
+  "domain": "llama_cpp_ai_tasks",
+  "name": "llama.cpp AI Tasks",
+  "codeowners": ["@dbustosrc"],
+  "config_flow": true,
+  "dependencies": ["ai_task"],
+  "documentation": "https://github.com/dbustosrc/llama-cpp-ai-tasks",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/dbustosrc/llama-cpp-ai-tasks/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

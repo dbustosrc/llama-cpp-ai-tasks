@@ -1,0 +1,44 @@
+{
+  "title": "llama.cpp AI Tasks",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to llama.cpp",
+        "description": "Use the existing server URL, for example http://llama-server.local:8080/v1. No model is downloaded or started.",
+        "data": {"base_url": "Server URL", "api_key": "API key (optional)"}
+      },
+      "model": {
+        "title": "Choose a model",
+        "description": "This model will be available for both Data generation tasks and Decisions. Add the integration again to expose another model.",
+        "data": {"model": "Model"}
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot discover models. Check the URL, connectivity and server response.",
+      "invalid_auth": "The server rejected the API key.",
+      "invalid_url": "Enter an HTTP(S) URL without embedded credentials, query parameters or a fragment.",
+      "model_unavailable": "This model is not currently exposed by the server."
+    },
+    "abort": {"already_configured": "This server and model are already configured."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Model and request settings",
+        "description": "Models are refreshed from the server. Image support needs a vision model and a loaded projector; enable it manually for older servers without modality metadata. Decisions use generated probability estimates, not a calibrated native decision head.",
+        "data": {
+          "base_url": "Server URL", "api_key": "API key (optional)", "model": "Model",
+          "max_tokens": "Maximum output tokens", "timeout": "Request timeout (seconds)",
+          "temperature": "Temperature", "enable_thinking": "Enable thinking (supported templates only)",
+          "supports_images": "Enable image attachments"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot discover models. Check the URL, connectivity and server response.",
+      "invalid_auth": "The server rejected the API key.",
+      "invalid_url": "Enter an HTTP(S) URL without embedded credentials, query parameters or a fragment.",
+      "model_unavailable": "This model is not currently exposed by the server. Select an available model."
+    }
+  }
+}
